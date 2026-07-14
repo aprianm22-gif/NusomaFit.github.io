@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindSanctuary | Kesehatan Mental Mahasiswa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#eae8e3",
+                    "on-primary-container": "#f3fffe",
+                    "inverse-on-surface": "#f2f1ec",
+                    "tertiary-fixed": "#d7e2ff",
+                    "surface-dim": "#dbdad5",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#677592",
+                    "outline": "#6f7978",
+                    "surface-tint": "#1c6968",
+                    "surface": "#fbf9f4",
+                    "secondary": "#4a6549",
+                    "inverse-primary": "#8dd3d1",
+                    "on-secondary-fixed": "#07200b",
+                    "on-surface": "#1b1c19",
+                    "surface-bright": "#fbf9f4",
+                    "on-tertiary-container": "#fefcff",
+                    "surface-container": "#f0eee9",
+                    "outline-variant": "#bec9c8",
+                    "surface-container-low": "#f5f3ee",
+                    "on-secondary-container": "#506b4f",
+                    "primary": "#186665",
+                    "background": "#fbf9f4",
+                    "inverse-surface": "#30312e",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#334d33",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#0c1b35",
+                    "primary-container": "#387f7e",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#3f4948",
+                    "on-primary-fixed": "#002020",
+                    "primary-fixed": "#a9efed",
+                    "on-primary-fixed-variant": "#00504f",
+                    "tertiary-fixed-dim": "#b9c7e8",
+                    "secondary-container": "#ccebc7",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b0cfad",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#4e5c79",
+                    "on-tertiary-fixed-variant": "#394762",
+                    "surface-variant": "#e4e2dd",
+                    "primary-fixed-dim": "#8dd3d1",
+                    "secondary-fixed": "#ccebc7",
+                    "on-background": "#1b1c19"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "20px",
+                    "element-gap": "16px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-padding-desktop": "40px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f4;
+            color: #1b1c19;
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .ambient-shadow {
+            box-shadow: 0 20px 40px -15px rgba(24, 102, 101, 0.08);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(169, 239, 237, 0.15) 0%, rgba(251, 249, 244, 0) 70%);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_20px_40px_-15px_rgba(28,105,104,0.05)]">
+<div class="flex justify-between items-center w-full px-container-padding-mobile md:px-container-padding-desktop py-4 max-w-7xl mx-auto">
+<div class="font-headline-md text-headline-md font-semibold text-primary dark:text-primary-fixed">MindSanctuary</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed border-b-2 border-primary font-bold pb-1" href="#">Consultation</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-200" href="#">Events</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-200" href="#">Store</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary transition-colors duration-200" href="#">For Universities</a>
+</div>
+<div class="flex items-center gap-element-gap">
+<button class="hidden sm:block font-label-md text-label-md text-primary hover:text-primary-container transition-colors duration-200 px-4 py-2 border-2 border-primary rounded-full">Need Help?</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:scale-95 transition-transform duration-200">Log In</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex items-center justify-center pt-20 px-container-padding-mobile hero-gradient">
+<div class="max-w-4xl mx-auto text-center z-10">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container mb-6 animate-fade-in">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="text-caption font-semibold uppercase tracking-wider">100% Anonim &amp; Aman</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6 leading-tight">
+                    Kesehatan Mental Mahasiswa: <br/><span class="text-primary">Aman, Terjangkau, &amp; Anonim.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">
+                    Konsultasi profesional mulai dari Rp75rb. Khusus mahasiswa, dibimbing oleh ahli yang mengerti tekanan akademis dan dinamika duniamu.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-gutter">
+<button class="w-full sm:w-auto bg-primary text-on-primary px-8 py-4 rounded-full font-headline-md text-[18px] hover:scale-[0.98] transition-transform ambient-shadow">
+                        Cek Kondisi Stress Gratis
+                    </button>
+<button class="w-full sm:w-auto border-2 border-secondary text-secondary px-8 py-4 rounded-full font-headline-md text-[18px] hover:bg-secondary/5 transition-colors">
+                        Cari Konselor
+                    </button>
+</div>
+</div>
+<!-- Abstract background shape -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-fixed/20 blur-[120px] -z-0 rounded-full"></div>
+</section>
+<!-- Trust Bar -->
+<section class="py-12 bg-surface-container-low overflow-hidden">
+<div class="max-w-7xl mx-auto px-container-padding-desktop">
+<p class="text-center font-label-md text-label-md text-outline mb-8 uppercase tracking-widest">Dipercaya oleh Mahasiswa dari</p>
+<div class="flex flex-wrap justify-center items-center gap-section-gap opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<!-- Logical logos representing universities -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[40px] text-primary">school</span>
+<span class="font-bold text-headline-md">Universitas UI</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[40px] text-primary">account_balance</span>
+<span class="font-bold text-headline-md">ITB</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[40px] text-primary">auto_stories</span>
+<span class="font-bold text-headline-md">UGM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[40px] text-primary">architecture</span>
+<span class="font-bold text-headline-md">UNPAD</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Highlights: Bento Grid -->
+<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Layanan yang Dirancang Untukmu</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Kami menyediakan ekosistem dukungan mental yang fleksibel, menyesuaikan dengan jadwal kuliahmu yang padat.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Large Feature -->
+<div class="md:col-span-2 glass-card rounded-[2rem] p-8 ambient-shadow relative overflow-hidden flex flex-col justify-end min-h-[400px]">
+<div class="absolute top-0 right-0 p-8 w-1/2 h-full hidden lg:block">
+<div class="w-full h-full rounded-2xl bg-primary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-[120px] text-primary">video_chat</span>
+</div>
+</div>
+<div class="relative z-10 lg:w-1/2">
+<div class="bg-primary-container text-on-primary-container w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-4">Konsultasi Online</h3>
+<p class="text-on-surface-variant mb-6">Pilih media yang paling membuatmu nyaman: Chat untuk anonimitas total, Voice, atau Video Call untuk koneksi lebih dalam.</p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary">check_circle</span> Jadwal fleksibel (08:00 - 23:00)</li>
+<li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary">check_circle</span> Konselor berpengalaman isu akademik</li>
+</ul>
+</div>
+</div>
+<!-- Vertical Feature -->
+<div class="bg-secondary-container/30 rounded-[2rem] p-8 flex flex-col justify-between">
+<div>
+<div class="bg-secondary text-on-secondary w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">workspace_premium</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-secondary-container">Program Premium</h3>
+<p class="text-on-secondary-fixed-variant">Dukungan intensif untuk mengatasi burnout, kecemasan, atau masalah relasi dengan kurikulum terukur.</p>
+</div>
+<div class="mt-8">
+<img class="w-full aspect-square object-cover rounded-xl shadow-sm" data-alt="A calming digital illustration of a student meditated in a lush indoor garden with soft sunlight rays, in a minimal pastel digital art style focused on tranquility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2IgHVh6GhGfHz6lyf96blhx1E6BqY-4uzp6dusvsu6Rce8wtWdhzxCb6gFF5R3Xlr0_t2J8G60gWbaarzcUIS9BfUfkXAl3pCgEw-bsElO5VjEWEgsmSE-4j_xg9gs-glRnLEye-rw8aJ50NB-zgn6vylFDiqqW_yyFCe4l33w__G1fdv91c5gBU2SiJOJ2ubuSkdZ-Trga0L4iAS9I2TuqKSmxi2WaGDGs46_Yd_pRXdlTDelAWaLRNys0qSk_irUgvu2QreAsU"/>
+</div>
+</div>
+<!-- Bottom Features -->
+<div class="bg-tertiary-fixed rounded-[2rem] p-8 flex flex-col items-center text-center">
+<div class="bg-tertiary text-on-tertiary w-12 h-12 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 text-on-tertiary-fixed">Webinar &amp; Workshop</h3>
+<p class="text-on-tertiary-fixed-variant mb-4">Belajar skill baru untuk menjaga kesehatan mental bersama komunitas mahasiswa lainnya.</p>
+<a class="text-primary font-bold hover:underline" href="#">Lihat Jadwal Terdekat →</a>
+</div>
+<div class="md:col-span-2 glass-card border-none rounded-[2rem] p-8 ambient-shadow flex items-center gap-gutter">
+<div class="hidden sm:block">
+<div class="w-24 h-24 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[48px] text-primary">emergency</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">Butuh Bantuan Mendesak?</h3>
+<p class="text-on-surface-variant mb-4">Layanan krisis kami tersedia 24/7 jika kamu merasa dalam bahaya atau membutuhkan seseorang untuk bicara saat ini juga.</p>
+<button class="bg-error text-on-error px-6 py-2 rounded-full font-label-md">Hubungi Crisis Center</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-section-gap bg-surface-container">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Pilih Paket Dukunganmu</h2>
+<p class="text-on-surface-variant">Kesehatan mental seharusnya tidak menguras dompet mahasiswa.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-4xl mx-auto">
+<!-- Free Plan -->
+<div class="bg-surface-container-lowest rounded-[2.5rem] p-10 flex flex-col border-2 border-transparent">
+<span class="font-label-md text-label-md text-outline uppercase tracking-widest mb-4">Basic</span>
+<div class="mb-8">
+<span class="text-[40px] font-bold">Gratis</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">check</span>
+<span>Akses ke Mood Tracker &amp; Jurnal</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">check</span>
+<span>1x Sesi Konsultasi Pengenalan</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">check</span>
+<span>Akses Webinar Komunitas</span>
+</li>
+</ul>
+<button class="w-full py-4 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary/5 transition-colors">Daftar Sekarang</button>
+</div>
+<!-- Premium Plan -->
+<div class="bg-surface-container-lowest rounded-[2.5rem] p-10 flex flex-col border-2 border-primary relative ambient-shadow">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-caption font-bold">TERPOPULER</div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest mb-4">Premium</span>
+<div class="mb-8 flex items-baseline gap-1">
+<span class="text-caption font-bold text-on-surface-variant">Rp</span>
+<span class="text-[40px] font-bold">149rb</span>
+<span class="text-caption text-on-surface-variant">/bulan</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-start gap-3 font-semibold text-primary">
+<span class="material-symbols-outlined">stars</span>
+<span>Unlimited Chat Therapy</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">check</span>
+<span>Priority Booking (Tanpa Antre)</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">check</span>
+<span>Diskon 30% Sesi Video/Voice</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">check</span>
+<span>Laporan Progress Mental Bulanan</span>
+</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-full hover:scale-[0.98] transition-transform">Coba Premium 7 Hari</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Security Section -->
+<section class="py-section-gap overflow-hidden">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop grid grid-cols-1 md:grid-cols-2 gap-section-gap items-center">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-secondary-fixed/30 blur-[60px] rounded-full"></div>
+<img class="relative z-10 w-full rounded-[2rem] ambient-shadow" data-alt="A stylized, high-quality digital security visualization showing 3D glowing locks and shields in a soft sage green and teal color palette. The aesthetic is clean, professional, and comforting, evoking trust and high-tech privacy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSn2TE95zP3Y2WwZM7Cm2qP2BzDXm3TsFgH9v8YzDtnEtwzzAS6uFdc7iaxWmG40sUsFKJa7rhWz4kG_HnxnwWIlnp9C1MlYDNfSHtQMYbsmDhs1S9T_MI1QSgMhMj4UDFA8S4l6EbR85nYwz4wPjuxw7wQ6XM71dxb_2nHO_ZAw6iXGUmn1czjmsPwFD6aw4JlbE_IEfqZtFWI7Lla2b6Tm3wTwlzWdhreH5Cb3Ip3WBCL9Qo_qPtiyzFBLPgaPnAheq1qa3R7YQ"/>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-6">Privasi Anda Prioritas Kami</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                        Kami paham betapa pentingnya kerahasiaan bagi mahasiswa. MindSanctuary dibangun dengan fondasi keamanan standar medis.
+                    </p>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="bg-primary/10 w-12 h-12 shrink-0 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">lock_reset</span>
+</div>
+<div>
+<h4 class="font-bold mb-1">End-to-End Encryption</h4>
+<p class="text-body-md text-on-surface-variant">Hanya Anda dan konselor yang bisa membaca pesan Anda. Data dienkripsi secara total.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="bg-primary/10 w-12 h-12 shrink-0 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">visibility_off</span>
+</div>
+<div>
+<h4 class="font-bold mb-1">100% Anonimitas</h4>
+<p class="text-body-md text-on-surface-variant">Anda tidak perlu menggunakan nama asli. Identitas Anda tetap menjadi rahasia pribadi Anda.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<h2 class="font-headline-lg text-headline-lg text-center mb-16">Cerita Mereka Yang Telah Memulai</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] ambient-shadow">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<p class="text-body-md italic mb-6">"Awalnya takut mau konsul karena mahal, tapi di MindSanctuary harganya masuk banget buat kantong mahasiswa. Konselornya asik, berasa cerita sama kakak sendiri tapi dapet solusi medis."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed-dim"></div>
+<div>
+<p class="font-bold">Andini, 21</p>
+<p class="text-caption text-on-surface-variant">Mahasiswa Teknik, Jakarta</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] ambient-shadow mt-8">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<p class="text-body-md italic mb-6">"Fitur Chat-nya ngebantu banget buat aku yang social anxiety. Bisa curhat kapan aja pas lagi ngerasa overwhelmed sama tugas akhir. Privasi bener-bener dijaga."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed-dim"></div>
+<div>
+<p class="font-bold">Rizky, 23</p>
+<p class="text-caption text-on-surface-variant">Mahasiswa Kedokteran, Surabaya</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] ambient-shadow">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<p class="text-body-md italic mb-6">"Webinar mental health-nya seru banget, nambah perspektif baru tentang self-care yang nggak cuma sekedar skincare-an. MindSanctuary is a game changer for students!"</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed-dim"></div>
+<div>
+<p class="font-bold">Maya, 19</p>
+<p class="text-caption text-on-surface-variant">Mahasiswa Psikologi, Bandung</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-section-gap px-container-padding-mobile">
+<div class="max-w-5xl mx-auto bg-primary rounded-[3rem] p-12 text-center text-on-primary overflow-hidden relative">
+<div class="relative z-10">
+<h2 class="font-display-lg text-display-lg mb-6">Siap untuk Merasa Lebih Baik?</h2>
+<p class="text-body-lg mb-10 opacity-90 max-w-xl mx-auto">Mulai perjalanan kesehatan mentalmu hari ini. Ribuan mahasiswa telah menemukan kedamaian mereka di sini.</p>
+<button class="bg-white text-primary px-10 py-5 rounded-full font-headline-md hover:scale-105 transition-transform ambient-shadow">Mulai Konsultasi Gratis Sekarang</button>
+</div>
+<!-- Decorative background elements -->
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-primary-container rounded-full opacity-50 blur-3xl"></div>
+<div class="absolute -top-20 -left-20 w-80 h-80 bg-secondary rounded-full opacity-30 blur-3xl"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-high w-full py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-6">MindSanctuary</div>
+<p class="text-on-surface-variant mb-6">Menciptakan ruang aman bagi mahasiswa untuk bertumbuh dan pulih melalui teknologi dan empati.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-primary mb-2">Legal &amp; Privacy</h4>
+<a class="text-on-surface-variant hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all duration-300" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all duration-300" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all duration-300" href="#">Security Whitepaper</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-primary mb-2">Opportunities</h4>
+<a class="text-on-surface-variant hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all duration-300" href="#">Campus Ambassadors</a>
+<a class="text-on-surface-variant hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all duration-300" href="#">Hiring Professionals</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-primary mb-2">Contact</h4>
+<p class="text-on-surface-variant">support@mindsanctuary.id</p>
+<p class="text-on-surface-variant">+62 812-3456-7890</p>
+<p class="text-on-surface-variant">Jakarta, Indonesia</p>
+</div>
+</div>
+<div class="mt-section-gap text-center px-container-padding-mobile border-t border-outline-variant pt-8">
+<p class="text-caption text-outline">© 2024 MindSanctuary. Your safe space for growth.</p>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full md:hidden z-50 bg-surface/90 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-10px_30px_rgba(28,105,104,0.08)]">
+<div class="flex justify-around items-center h-16 w-full px-4">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">home</span>
+<span class="font-label-md text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-md text-[10px]">Sessions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-[10px]">Progress</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-[10px]">Profile</span>
+</div>
+</div>
+</nav>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Simple fade-in observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

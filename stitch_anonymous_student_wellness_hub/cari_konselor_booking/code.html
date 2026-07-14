@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindSanctuary | Consultation Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#eae8e3",
+                    "on-primary-container": "#f3fffe",
+                    "inverse-on-surface": "#f2f1ec",
+                    "tertiary-fixed": "#d7e2ff",
+                    "surface-dim": "#dbdad5",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#677592",
+                    "outline": "#6f7978",
+                    "surface-tint": "#1c6968",
+                    "surface": "#fbf9f4",
+                    "secondary": "#4a6549",
+                    "inverse-primary": "#8dd3d1",
+                    "on-secondary-fixed": "#07200b",
+                    "on-surface": "#1b1c19",
+                    "surface-bright": "#fbf9f4",
+                    "on-tertiary-container": "#fefcff",
+                    "surface-container": "#f0eee9",
+                    "outline-variant": "#bec9c8",
+                    "surface-container-low": "#f5f3ee",
+                    "on-secondary-container": "#506b4f",
+                    "primary": "#186665",
+                    "background": "#fbf9f4",
+                    "inverse-surface": "#30312e",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#334d33",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#0c1b35",
+                    "primary-container": "#387f7e",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#3f4948",
+                    "on-primary-fixed": "#002020",
+                    "primary-fixed": "#a9efed",
+                    "on-primary-fixed-variant": "#00504f",
+                    "tertiary-fixed-dim": "#b9c7e8",
+                    "secondary-container": "#ccebc7",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b0cfad",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#4e5c79",
+                    "on-tertiary-fixed-variant": "#394762",
+                    "surface-variant": "#e4e2dd",
+                    "primary-fixed-dim": "#8dd3d1",
+                    "secondary-fixed": "#ccebc7",
+                    "on-background": "#1b1c19"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "20px",
+                    "element-gap": "16px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-padding-desktop": "40px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .animate-soft-float {
+            animation: soft-float 6s ease-in-out infinite;
+        }
+        @keyframes soft-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .booking-modal-overlay {
+            backdrop-filter: blur(8px);
+            background-color: rgba(27, 28, 25, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_20px_40px_-15px_rgba(28,105,104,0.05)]">
+<nav class="flex justify-between items-center w-full px-container-padding-mobile md:px-container-padding-desktop py-4 max-w-7xl mx-auto">
+<div class="font-headline-md text-headline-md font-semibold text-primary">MindSanctuary</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary font-bold pb-1" href="#">Consultation</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Events</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Store</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">For Universities</a>
+</div>
+<div class="flex gap-4 items-center">
+<button class="hidden md:block font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all active:scale-95">Log In</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md shadow-md hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">Need Help?</button>
+</div>
+</nav>
+</header>
+<main class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop py-8">
+<!-- Anonymity Toggle Section -->
+<section class="mb-section-gap">
+<div class="bg-inverse-surface text-inverse-on-surface rounded-3xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6 shadow-xl">
+<div class="flex items-center gap-4">
+<div class="bg-primary-container text-on-primary-container p-3 rounded-full">
+<span class="material-symbols-outlined text-3xl" data-icon="mask">masks</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md">Mode Anonim Aktif</h2>
+<p class="font-body-md text-body-md opacity-80">Identitas Anda akan disembunyikan dari konselor.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-14 h-8 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</section>
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Filter Sidebar -->
+<aside class="w-full md:w-72 shrink-0">
+<div class="bg-surface-container-low rounded-3xl p-6 sticky top-24">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-primary">Filters</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">restart_alt</span>
+</div>
+<!-- Topics -->
+<div class="mb-8">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Topics</h4>
+<div class="flex flex-wrap gap-2">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full text-caption font-medium transition-all">Skripsi</button>
+<button class="bg-surface-container-highest text-on-surface-variant px-4 py-2 rounded-full text-caption font-medium hover:bg-secondary-container hover:text-on-secondary-container transition-all">Burnout</button>
+<button class="bg-surface-container-highest text-on-surface-variant px-4 py-2 rounded-full text-caption font-medium hover:bg-secondary-container hover:text-on-secondary-container transition-all">Career Anxiety</button>
+<button class="bg-surface-container-highest text-on-surface-variant px-4 py-2 rounded-full text-caption font-medium hover:bg-secondary-container hover:text-on-secondary-container transition-all">Overthinking</button>
+</div>
+</div>
+<!-- Price Range -->
+<div class="mb-8">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Price Range</h4>
+<input class="w-full accent-primary bg-outline-variant h-1 rounded-full cursor-pointer appearance-none" max="500000" min="0" type="range" value="100000"/>
+<div class="flex justify-between mt-2 font-caption text-caption text-on-surface-variant">
+<span>Rp0</span>
+<span>Rp500.000</span>
+</div>
+</div>
+<!-- Availability -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Availability</h4>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Available Now</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Tomorrow</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Weekend</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Directory Content -->
+<section class="flex-grow">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Available Counselors</h1>
+<div class="bg-surface-container rounded-full px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">sort</span>
+<select class="bg-transparent border-none focus:ring-0 font-label-md text-label-md p-0 pr-8">
+<option>Recommended</option>
+<option>Price: Low to High</option>
+<option>Highest Rating</option>
+</select>
+</div>
+</div>
+<!-- Counselor Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-[32px] p-6 shadow-[0_20px_40px_rgba(28,105,104,0.05)] hover:shadow-xl transition-all group border border-transparent hover:border-primary-fixed">
+<div class="flex items-start justify-between mb-4">
+<div class="relative">
+<img class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="A portrait of a warm, smiling professional counselor wearing glasses, captured in a softly lit, modern home office setting with plants. The image is clean and bright, using the primary teal and sand color palette for a professional yet approachable feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6U7Zxa4L7LQx7a5ELpIGwd16iXfEx2OHG7N5uSc2HfSAoGsLgBeli8uRwJLbcIJrWzs6Ydj8UJD65JZid4IgyJbxzg_G10D_H32chismen5LqACEyHCImKJ34AtZIEMNmVzPi3jK45gaMN8APv0Zr-gGJlVc0y3Ko_POO9eddHUywWHc0rv3CWEh0E_1taRSwHp5wrPBMD7yBFJPvbrrWidvkc-VQpd0cB8fgaN_DiREVoTYBzNXThyUPcn3j2rgnlxXfz5wtZCA"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-caption font-bold">
+                                4.9 ★
+                            </div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Riana Amari, M.Psi</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Clinical Psychologist</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption text-on-surface-variant">Overthinking</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption text-on-surface-variant">Burnout</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-outline-variant/20">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Starts from</p>
+<p class="font-headline-md text-headline-md text-primary">Rp75.000</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:scale-105 transition-all" onclick="openBookingModal()">Book Now</button>
+</div>
+</div>
+<!-- Card 2: Anonymous Professional -->
+<div class="bg-surface-container-lowest rounded-[32px] p-6 shadow-[0_20px_40px_rgba(28,105,104,0.05)] hover:shadow-xl transition-all group border border-transparent hover:border-primary-fixed">
+<div class="flex items-start justify-between mb-4">
+<div class="w-20 h-20 rounded-2xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="support_agent">support_agent</span>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-caption font-bold">
+                                4.8 ★
+                            </div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Counselor #829</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Peer Counselor</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption text-on-surface-variant">Skripsi</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption text-on-surface-variant">Procrastination</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-outline-variant/20">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Starts from</p>
+<p class="font-headline-md text-headline-md text-primary">Rp75.000</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:scale-105 transition-all" onclick="openBookingModal()">Book Now</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-[32px] p-6 shadow-[0_20px_40px_rgba(28,105,104,0.05)] hover:shadow-xl transition-all group border border-transparent hover:border-primary-fixed">
+<div class="flex items-start justify-between mb-4">
+<div class="relative">
+<img class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="A portrait of a male counselor with a friendly and empathetic expression, set against a calming, neutral background. The lighting is diffused and soft, creating a sense of safety and trust. The overall aesthetic follows the organic modernism style of the MindSanctuary brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA82Np46VIDWDBA-qTENnbZXChHKGbv8k-R8kDvS-BWPZ86bixlNCxKrTBB_x8BwS2ZY8CR65jEY_0798Be2sbQeQOzCPrd2c02pkDTQcCctDWaxWXAr4cxLZkJxkQYemP5ir4qeyUdVVc7R6mdIXqYT27Hwc2oMxiDR15a29aAxOjbu1Bm63tYZLKzpNPXu5UPcgnQwaynOzbg5GScwq3ELbMiyrNu-dhtKCsQfS8nXewKqbAIHfCaBbDapnIVu263Tc7eSfsX6YI"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-orange-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-caption font-bold">
+                                4.7 ★
+                            </div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Dimas Wicaksono</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Relationship Expert</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption text-on-surface-variant">Social Anxiety</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption text-on-surface-variant">Family</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-outline-variant/20">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Starts from</p>
+<p class="font-headline-md text-headline-md text-primary">Rp75.000</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:scale-105 transition-all" onclick="openBookingModal()">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Load More / Pagination -->
+<div class="mt-section-gap flex justify-center">
+<button class="flex items-center gap-2 font-label-md text-label-md text-primary hover:gap-4 transition-all duration-300">
+                        Explore More Experts
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low w-full py-section-gap mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-4">MindSanctuary</div>
+<p class="text-on-surface-variant font-body-md text-body-md">Your safe space for mental growth and academic resilience. Built for students, by professionals.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold mb-6">Services</h4>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all" href="#">Counseling</a></li>
+<li><a class="hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all" href="#">Workshops</a></li>
+<li><a class="hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all" href="#">Emergency Support</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold mb-6">Company</h4>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary underline decoration-primary/30 underline-offset-4 transition-all" href="#">Hiring Professionals</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold mb-6">Join Us</h4>
+<p class="text-caption text-caption text-on-surface-variant mb-4">Subscribe to our wellness newsletter.</p>
+<div class="flex gap-2">
+<input class="bg-surface border-none rounded-full px-4 text-caption w-full focus:ring-2 focus:ring-primary" placeholder="Email" type="email"/>
+<button class="bg-primary text-on-primary p-2 rounded-full"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mt-12 pt-8 border-t border-outline-variant/10 text-center text-caption text-on-surface-variant">
+            © 2024 MindSanctuary. Your safe space for growth.
+        </div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full md:hidden z-50 bg-surface/90 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-10px_30px_rgba(28,105,104,0.08)]">
+<div class="flex justify-around items-center h-16 w-full px-4">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-md text-[10px]">Sessions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-[10px]">Progress</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-[10px]">Profile</span>
+</div>
+</div>
+</nav>
+<!-- Booking Modal -->
+<div class="fixed inset-0 z-[60] hidden flex items-center justify-center px-4" id="bookingModal">
+<div class="booking-modal-overlay absolute inset-0" onclick="closeBookingModal()"></div>
+<div class="bg-surface-bright w-full max-w-2xl rounded-[40px] shadow-2xl relative z-10 overflow-hidden animate-soft-float">
+<div class="flex flex-col md:flex-row h-full">
+<!-- Left: Info -->
+<div class="bg-primary text-on-primary p-8 md:w-2/5">
+<button class="mb-8 hover:opacity-70" onclick="closeBookingModal()"><span class="material-symbols-outlined">close</span></button>
+<h2 class="font-headline-lg text-headline-lg mb-4">Set Your Session</h2>
+<p class="font-body-md text-body-md opacity-80 mb-8">Take a step towards your wellbeing. Select your preferred slot.</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Rp75.000 / session</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-label-md text-label-md">60 Minutes</span>
+</div>
+</div>
+</div>
+<!-- Right: Selection Form -->
+<div class="p-8 md:w-3/5 overflow-y-auto max-h-[819px]">
+<!-- Date Selection -->
+<div class="mb-6">
+<label class="font-label-md text-label-md text-on-surface-variant block mb-4">SELECT DATE</label>
+<div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+<button class="bg-primary-container text-on-primary-container flex flex-col items-center min-w-[70px] p-3 rounded-2xl">
+<span class="text-caption uppercase">Oct</span>
+<span class="font-headline-md">14</span>
+</button>
+<button class="bg-surface-container flex flex-col items-center min-w-[70px] p-3 rounded-2xl hover:bg-outline-variant transition-all">
+<span class="text-caption uppercase">Oct</span>
+<span class="font-headline-md">15</span>
+</button>
+<button class="bg-surface-container flex flex-col items-center min-w-[70px] p-3 rounded-2xl hover:bg-outline-variant transition-all">
+<span class="text-caption uppercase">Oct</span>
+<span class="font-headline-md">16</span>
+</button>
+</div>
+</div>
+<!-- Time Selection -->
+<div class="mb-6">
+<label class="font-label-md text-label-md text-on-surface-variant block mb-4">SELECT TIME</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="border-2 border-primary text-primary px-4 py-2 rounded-xl font-body-md text-center">09:00 AM</button>
+<button class="border-2 border-transparent bg-surface-container px-4 py-2 rounded-xl font-body-md text-center hover:border-outline-variant">11:00 AM</button>
+<button class="border-2 border-transparent bg-surface-container px-4 py-2 rounded-xl font-body-md text-center hover:border-outline-variant">02:00 PM</button>
+<button class="border-2 border-transparent bg-surface-container px-4 py-2 rounded-xl font-body-md text-center hover:border-outline-variant">04:00 PM</button>
+</div>
+</div>
+<!-- Session Type -->
+<div class="mb-8">
+<label class="font-label-md text-label-md text-on-surface-variant block mb-4">SESSION TYPE</label>
+<div class="flex gap-4">
+<button class="flex-1 flex flex-col items-center p-3 rounded-2xl bg-primary-container/20 border-2 border-primary">
+<span class="material-symbols-outlined text-primary mb-1">chat</span>
+<span class="text-caption">Chat</span>
+</button>
+<button class="flex-1 flex flex-col items-center p-3 rounded-2xl bg-surface-container border-2 border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mb-1">call</span>
+<span class="text-caption">Voice</span>
+</button>
+<button class="flex-1 flex flex-col items-center p-3 rounded-2xl bg-surface-container border-2 border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mb-1">videocam</span>
+<span class="text-caption">Video</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-label-md text-label-md shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                        Confirm Appointment
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        function openBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeBookingModal();
+        });
+    </script>
+</body></html>
